@@ -1,0 +1,52 @@
+h2 {
+    text-align: center;
+}
+
+.loginform {
+    margin: 100px auto;
+    padding: 100px 100px;
+    border: 1px solid black;
+    width: 300px;
+    border-radius: 10px;
+
+}
+
+.form-details {
+    display: grid;
+    grid-template-columns: .5fr 1fr;
+    row-gap: 20px;
+    column-gap: 10px;
+}
+
+form label {
+    text-align: left;
+    padding: 5px 10px;
+
+}
+
+form input {
+    padding: 5px 10px;
+}
+
+button {
+    display: block;
+    margin: 50px auto;
+    padding: 10px;
+    width: 50%;
+    height: 40px;
+    background-color: lightseagreen;
+    color: white;
+    border-radius: 10px;
+    font-size: large;
+
+}
+
+p {
+    text-align: center;
+
+}
+
+.signup {
+    margin-top: 0;
+    width: 100px;
+}

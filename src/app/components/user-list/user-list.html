@@ -1,0 +1,9 @@
+<h2>Users</h2>
+
+@for (user of userList; track user.id){
+<p>Username: {{user.username}}</p>
+<p>City: {{user.city}}</p>
+<p>State: {{user.state}}</p>
+<p>Landmark: {{user.landmark}}</p>
+<p><a routerLink="">ID: {{user.id}}</a></p>
+}

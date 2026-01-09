@@ -1,0 +1,65 @@
+h2 {
+    text-align: center;
+}
+
+.registerform {
+    margin: 50px auto 80px auto;
+    padding: 50px 100px 0 100px;
+    border: 1px solid black;
+    width: 50%;
+    border-radius: 10px;
+}
+
+/* form{
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    row-gap: 20px;
+    column-gap: 10px;
+} */
+
+.form-details {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    row-gap: 20px;
+    column-gap: 10px;
+    padding: 10px;
+    flex-wrap: wrap;
+}
+
+div[formGroupName="address"] {
+  display: contents;
+    /* display: grid;
+    grid-template-columns: subgrid;
+    row-gap: 20px;
+    column-gap: 10px;
+    padding: 10px; */
+}
+
+form label {
+    padding: 5px 10px;
+}
+
+form input {
+    padding: 5px 10px;
+}
+
+button {
+    display: block;
+    margin: 30px auto;
+    background-color: lightseagreen;
+    color: white;
+    font-size: large;
+    width: 150px;
+    border-radius: 10px;
+    height: 40px;
+
+}
+
+
+p {
+    text-align: center;
+}
+
+.login {
+    margin-top: 0;
+}

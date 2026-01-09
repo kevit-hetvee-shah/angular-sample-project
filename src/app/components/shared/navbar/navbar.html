@@ -1,0 +1,28 @@
+<div class="navbar">
+    @if ( isLoggedIn ) {
+    <a routerLink="dashboard">Dashboard</a>
+    <a routerLink="products">Products</a>
+    <a routerLink="company">Company</a>
+    <a routerLink="/users">Users</a>
+    <!-- <label for="settings">Settings</label> -->
+    <div class="settings">
+        <button type="button" (click)="toggle()">Settings</button>
+
+        @if (isOpen) {
+        <ul class="settings-menu">
+            <li><a routerLink="profile">Profile</a></li>
+            <li><a href="">Logout</a></li>
+        </ul>
+        }
+
+        @else {
+
+        }
+    </div>
+    }
+    @else {
+    <a routerLink="login" (click)="close()">Login</a>
+    <a routerLink="register">Register</a>
+    }
+
+</div>

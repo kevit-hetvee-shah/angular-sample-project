@@ -1,0 +1,36 @@
+<h2>User Registration</h2>
+
+<div class="registerform">
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <div class="form-details">
+            <label for="email">Email</label>
+            <input type="email" id="email" class="email" formControlName="username" />
+
+            <label for="password">Password</label>
+            <input type="password" id="password" class="password" formControlName="password">
+
+            <label for="confirm_password">Confirm Password</label>
+            <input type="password" id="confirm_password" class="confirm_password" formControlName="confirmPassword">
+            <div formGroupName="address">
+                <label for="state">State</label>
+                <input type="text" id="state" class="state" formControlName="state" list="stateList">
+                <datalist id="stateList">
+                    @for (i of stateList; track i) {
+                    <option [value]="i"></option>
+                    }
+                </datalist>
+                <label for="city">City</label>
+                <input type="text" id="city" class="city" formControlName="city">
+
+                <label for="landmark">Landmark</label>
+                <input type="text" id="landmark" class="landmark" formControlName="landmark">
+            </div>
+        </div>
+        <button type="submit" (click)="loadUsers()">Register</button>
+
+
+    </form>
+</div>
+
+<p>Already have account, login here</p>
+<button type="button" class="login" (click)="redirectToLogin()">Login</button>
