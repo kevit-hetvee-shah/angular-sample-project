@@ -2,53 +2,41 @@ import { Component, inject, OnInit } from '@angular/core';
 import { Http } from '../../services/http';
 import { environment } from '../../../environments/environment';
 import { Auth } from '../../services/auth';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 import { ListProductResponse, ListProductsInterface, GetProductInterface } from '../../interfaces/product'
-import { Router, RouterLink } from '@angular/router';
-import { JsonPipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { AsyncPipe } from '@angular/common';
+import { toSignal } from '@angular/core/rxjs-interop';
+
 @Component({
   selector: 'app-product',
-  imports: [RouterLink, JsonPipe],
+  imports: [RouterLink, AsyncPipe],
   templateUrl: './product.html',
   styleUrl: './product.css',
 })
 export class Product implements OnInit {
-  constructor(router: Router) { }
 
   request = inject(Http)
   auth = inject(Auth)
-  products: GetProductInterface[] = []
-
   private readonly apiUrl = `${environment.apiUrl}/products`
 
 
+  // With Async
+  products$!: Observable<GetProductInterface[]>;
+  
   listProducts(): Observable<ListProductResponse> {
-    const headers = this.auth.getAuthHeaders()
-    return this.request.get<ListProductResponse>(this.apiUrl, headers)
+    return this.request.get<ListProductResponse>(this.apiUrl, this.auth.getAuthHeaders())
   }
-
-
-  loadProducts() {
-    console.log("Loading Products.....")
-    this.listProducts().subscribe({
-      next: (response) => {
-        if (response.success) {
-          console.log("SUCCESS", response)
-          this.products = response.data;
-          // this.setProducts(response.data);
-          console.log(this.products, ")))))))))))))))))))))")
-        }
-      },
-      error: (error) => {
-        console.log("ERROR")
-      }
-    })
-  }
-
   ngOnInit() {
-    console.log("INIT")
-    console.log(this.products, "BEFORE");
-    this.loadProducts()
-    console.log(this.products, "AFTER");
+    this.products$ = this.listProducts().pipe(
+      map((res: ListProductResponse) => res.data)
+    );
+  // --------------------------------------------------------------------
   }
+  // With Signal
+  // products$ = this.request.get<ListProductResponse>(this.apiUrl, this.auth.getAuthHeaders()).
+  // pipe(map(res => res.data))
+  // products = toSignal(this.products$, { initialValue: [] as GetProductInterface[] });
+  // ngOnInit() { }
+
 }
