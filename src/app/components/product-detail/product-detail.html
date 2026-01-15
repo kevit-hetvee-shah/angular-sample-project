@@ -1,3 +1,29 @@
-<p>product-detail works!</p>
+<div class="detail-product">
+    @if (product$ | async; as product) {
+    <div class="image">
+        <img [src]="product.image_url">
+    </div>
+    <div class="product-details">
+        <p>{{product.company}}</p>
+
+        <p>{{product.name}}</p>
+        <div class="price">
+            <p>{{product.price}} <span>{{product.discount}}%</span></p>
+        </div>
+        <p>{{product.description}}</p>
+        <p>{{product.detail_description}}</p>
+
+        <p>{{product.category}}</p>
+        
+    </div>
+
+    <div class="extra-images">
+        @for (img of product.extra_images; track img) {
+        <img [src]="img">
+        }
+
+    </div>
+    }
+</div>
 
 <a [routerLink]="['../']">Back to Products</a>

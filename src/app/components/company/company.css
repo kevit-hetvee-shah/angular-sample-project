@@ -1,0 +1,44 @@
+.company-card {
+    background-color: aliceblue;
+    border: 1px solid blue;
+    border-radius: 10px;
+    display: flex;
+}
+
+.company-details {
+    padding: 10px;
+}
+
+.company-description {
+    min-height: 50px;   
+    max-height: 100px;
+}
+
+.companies {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 30px;
+    row-gap: 30px;
+    padding-left: 30px;
+}
+
+@media (max-width: 767px) {
+    .companies {
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .companies {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024) {
+    .companies {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

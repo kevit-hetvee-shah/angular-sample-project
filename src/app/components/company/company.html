@@ -1,1 +1,19 @@
-<p>company works!</p>
+<div class="companies">
+    @if (companies$ | async; as companies) {
+    @for (company of companies; track company.id) {
+    <div class="company-card">
+        <!-- <h2><a [routerLink]="['/company', company.id]">{{company.name}}</a></h2> -->
+        <img [src]="company.logo_url" width="250px" height="200px">
+        <div class="company-details">
+            <h3>{{company.name}}</h3>
+            <div class="company-description">
+                <p>{{company.description}}</p>
+                <p>For more reference, <a [href]="company.website_url">Visit here</a></p>
+            </div>
+            <button type="button" (click)="navigateToCompanyProducts(company.id)">View Products</button>
+        </div>
+    </div>
+    }
+    }
+
+</div>

@@ -4,16 +4,17 @@ import { Auth } from '../../services/auth'
 import { Http } from '../../services/http'
 import { environment } from '../../../environments/environment';
 import { Observable } from 'rxjs'
+import { UserCard } from '../user-card/user-card';
 
 
 @Component({
   selector: 'app-user-list',
-  imports: [],
+  imports: [UserCard],
   templateUrl: './user-list.html',
   styleUrl: './user-list.css',
 })
 export class UserList implements OnInit {
-  
+
   auth = inject(Auth);
   request = inject(Http);
   apiUrl = `${environment.apiUrl}/users`

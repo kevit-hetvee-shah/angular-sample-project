@@ -1,18 +1,18 @@
-<p>product works!</p>
-
 <div class="products">
     <!-- With Async -->
     @if (products$ | async; as products) {
     @for (product of products; track product.id){
-    <p>{{product.id}} : <a [routerLink]="['/products', product.id]">{{product.name}}</a></p>
-
+    <div class="product">
+        <app-product-card [product]="product" (addToCart)="handleAddToCart($event)" />
+    </div>
     }
     }
     @else {
     <p>No products found.</p>
     }
-    
+
     <!-- With toSignal -->
+
     <!-- @if (products().length) {
     @for (product of products(); track product.id){
     <p>{{product.id}} : <a [routerLink]="['/products', product.id]">{{product.name}}</a></p>
@@ -24,4 +24,14 @@
     } -->
     <!-- ----------------------------------------------------------------------------------------------------------------- -->
 
+    <!-- @if (products.length) {
+    @for (product of products; track product.id){
+    <app-product-card [product]="product" (addToCart)="handleAddToCart($event)" />
+
+    }
+    }
+    @else {
+    <p>No products found.</p>
+    } -->
+    <!-- ----------------------------------------------------------------------------------------------------------------- -->
 </div>

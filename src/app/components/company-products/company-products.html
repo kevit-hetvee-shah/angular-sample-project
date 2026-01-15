@@ -1,0 +1,8 @@
+<div class="company-details">
+    @if (companyDetails$ | async; as companyDetails) {
+    <p>{{companyDetails.name}}</p>
+    @for (product of companyDetails.products; track product.id) {
+    <app-product-card [product]="product"></app-product-card>
+    }
+    }
+</div>

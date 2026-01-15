@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router'
-import { Auth } from '../../../services/auth'
+import { Auth } from '../../services/auth'
 
 @Component({
   selector: 'app-navbar',

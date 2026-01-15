@@ -1,0 +1,14 @@
+<div class="product-card">
+    <img [src]="product().image_url">
+    <div class="details">
+        <a [routerLink]="['/products', product().id]">
+            <h3>{{product().name}}</h3>
+        </a>
+        <span>{{product().price}}</span>
+    </div>
+    <p class="product-description">{{product().description}}</p>
+    <div class="product-buttons">
+        <button type="button" (click)="onAddToCart()" class="add-to-cart">Add to cart</button>
+        <button type="button" class="buy-now">Buy Now</button>
+    </div>
+</div>

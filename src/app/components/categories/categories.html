@@ -1,0 +1,30 @@
+<div class="category-view">
+    @if (displayCategories) {
+    <div class="category-header">
+        <h2> Categories </h2>
+        <div class="category-toggle">
+            <button type="button" class="category-click" (click)="categoryBarToggle()">Hide</button>
+        </div>
+    </div>
+    <div class="categories">
+        @if (categories$ | async; as categories) {
+        <ul class="category-list">
+            @for (category of categories; track category.id ) {
+            <li><a [routerLink]="['/category', category.id]">{{category.name}}</a></li>
+            }
+        </ul>
+        }
+        @else {
+        <p>No categories</p>
+        }
+    </div>
+    }
+    @else {
+    <div class="category-header">
+        <!-- <h2> Categories </h2> -->
+        <div class="category-toggle">
+            <button type="button" class="category-click" (click)="categoryBarToggle()">></button>
+        </div>
+    </div>
+    }
+</div>

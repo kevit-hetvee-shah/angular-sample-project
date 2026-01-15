@@ -1,0 +1,39 @@
+.categories {
+    width: 200px;
+}
+
+.category-list {
+    list-style-type: none;
+    padding: 10px 2px;
+    background-color: aliceblue;
+}
+
+li {
+    padding: 5px;
+}
+
+li a {
+    text-decoration: none;
+    color: black;
+}
+
+li a:hover {
+    color: purple;
+}
+h2 {
+    margin: 0 auto;
+}
+
+.category-header {
+    display: flex;
+    align-self: center;
+    border: 1px solid blue;
+    padding: 10px;
+}
+
+.category-toggle {
+    display: flex;
+    align-items: center;
+    margin-left: 10px;
+}
+

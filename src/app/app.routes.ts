@@ -8,6 +8,7 @@ import { Login } from './components/login/login'
 import { Register } from './components/register/register'
 import { UserList } from './components/user-list/user-list';
 import { ProductDetail } from './components/product-detail/product-detail';
+import { CategoryProducts } from './components/category-products/category-products';
 
 
 export const routes: Routes = [
@@ -20,17 +21,6 @@ export const routes: Routes = [
         path: 'settings',
         component: Settings,
         title: 'Settings',
-        // children: [
-        //     {
-        //         path: 'profile',
-        //         // component: Profile,
-        //         title: 'profile',
-        //         loadChildren: () => import('./components/profile/profile').then(n => n.Profile)
-        //     },
-        //     // {
-        //     //     // path: 'logout'
-        //     // }
-        // ]
     },
     {
         path: 'profile',
@@ -72,5 +62,15 @@ export const routes: Routes = [
         path: 'users',
         component: UserList,
         title: 'Users'
+    },
+    {
+        path: 'category/:id',
+        title: 'Category',
+        loadComponent: () => import('../app/components/category-products/category-products').then(m => m.CategoryProducts)
+    },
+    {
+        path: 'company/:id',
+        title: 'Company',
+        loadComponent: () => import('../app/components/company-products/company-products').then(m => m.CompanyProducts)
     }
 ];

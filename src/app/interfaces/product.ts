@@ -11,8 +11,15 @@ export interface GetProductInterface extends CreateProductInterface {
     id: number;
 }
 
-export interface ListProductsInterface {
-    data: GetProductInterface[]
+export interface ProductDetailInterface extends GetProductInterface {
+    detail_description: string;
+    discount: number;
+    category: string;
+    company: string;
+    color: string;
+    extra_images: Array<string>
 }
 
 export type ListProductResponse = ApiResponse<GetProductInterface[]>
+
+export type GetProductResponse = ApiResponse<ProductDetailInterface>

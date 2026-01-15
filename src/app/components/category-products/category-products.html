@@ -1,0 +1,11 @@
+<div class="category-products">
+    @if (category$ | async; as category) {
+    <p class="product-category-result">Showing products for category: {{category.name}}</p>
+    <p>{{category.description}}</p>
+    @for (product of category.products; track product.id){
+    <div class="product">
+        <app-product-card [product]="product" />
+    </div>
+    }
+    }
+</div>
