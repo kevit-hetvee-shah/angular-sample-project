@@ -1,6 +1,6 @@
 import { ApiResponse } from "./common";
 import { GetProductInterface } from "./product";
-
+import {PaginatedResponseInterface} from './pagination';
 export interface CompanyInterface {
     name: string;
     id: string;
@@ -13,6 +13,6 @@ export interface CompanyProductsInterface extends CompanyInterface {
     products: GetProductInterface[]
 }
 
-export type ListCompaniesResponse = ApiResponse<CompanyInterface[]>;
+export type ListCompaniesResponse = ApiResponse<PaginatedResponseInterface<CompanyInterface>>;
 
-export type ListCompanyProductsResponse = ApiResponse<CompanyProductsInterface>;
+export type ListCompanyProductsResponse = ApiResponse<PaginatedResponseInterface<CompanyProductsInterface>>;

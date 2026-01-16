@@ -1,15 +1,17 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { Http } from '../../services/http';
 import { environment } from '../../../environments/environment';
 import { Auth } from '../../services/auth';
-import { Observable, map } from 'rxjs';
+import { Observable, map, switchMap, startWith } from 'rxjs';
 import { ListProductResponse, GetProductInterface } from '../../interfaces/product'
+import { PaginatedResponseInterface } from '../../interfaces/pagination'
 import { AsyncPipe } from '@angular/common';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { ProductCard } from '../product-card/product-card';
+import { Pagination } from '../pagination/pagination'
+import { toObservable } from '@angular/core/rxjs-interop';
 @Component({
   selector: 'app-product',
-  imports: [AsyncPipe, ProductCard],
+  imports: [AsyncPipe, ProductCard, Pagination],
   templateUrl: './product.html',
   styleUrl: './product.css',
 })
@@ -17,20 +19,38 @@ export class Product implements OnInit {
 
   request = inject(Http)
   auth = inject(Auth)
-  private readonly apiUrl = `${environment.apiUrl}/products`
-
+  currentPage = signal<number>(1);
+  pageSize = signal<number>(10);
 
   // With Async
-  products$!: Observable<GetProductInterface[]>;
+  // products$!: Observable<PaginatedResponseInterface<GetProductInterface>>;
+  products$ = toObservable(this.currentPage).pipe(
+    startWith(1),
+    switchMap(page => this.listProducts(page).pipe(
+      map((res: ListProductResponse) => res.data)
+    ))
+  );
 
-  listProducts(): Observable<ListProductResponse> {
-    return this.request.get<ListProductResponse>(this.apiUrl, this.auth.getAuthHeaders())
+  listProducts(page: number = 1): Observable<ListProductResponse> {
+    const params = new URLSearchParams({
+      page: page.toString(),
+      page_size: this.pageSize().toString()
+    });
+
+    return this.request.get<ListProductResponse>(`${environment.apiUrl}/products?${params.toString()}`, this.auth.getAuthHeaders())
   }
 
   ngOnInit() {
-    this.products$ = this.listProducts().pipe(
-      map((res: ListProductResponse) => res.data)
-    );
+    // this.products$ = toObservable(this.currentPage).pipe(
+    //   startWith(1),
+    //   switchMap(page => this.listProducts(page).pipe(
+    //     map((res: ListProductResponse) => res.data)
+    //   ))
+    // );
+  }
+
+  onPageChange(page: number) {
+    this.currentPage.set(page);
   }
 
   // --------------------------------------------------------------------

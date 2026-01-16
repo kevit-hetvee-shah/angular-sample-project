@@ -1,3 +1,14 @@
 .content {
-    display: flex;
+  display: flex;
+  width: 100%;
+}
+
+app-categories {
+  flex-shrink: 0;
+}
+
+.route-container {
+  flex: 1;
+  min-width: 0;
+  display: block;
 }

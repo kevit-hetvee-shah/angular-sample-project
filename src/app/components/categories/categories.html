@@ -9,7 +9,7 @@
     <div class="categories">
         @if (categories$ | async; as categories) {
         <ul class="category-list">
-            @for (category of categories; track category.id ) {
+            @for (category of categories.items; track category.id ) {
             <li><a [routerLink]="['/category', category.id]">{{category.name}}</a></li>
             }
         </ul>

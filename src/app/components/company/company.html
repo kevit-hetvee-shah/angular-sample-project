@@ -1,8 +1,8 @@
+@if (companies$ | async; as companies) {
 <div class="companies">
-    @if (companies$ | async; as companies) {
-    @for (company of companies; track company.id) {
+
+    @for (company of companies.items; track company.id) {
     <div class="company-card">
-        <!-- <h2><a [routerLink]="['/company', company.id]">{{company.name}}</a></h2> -->
         <img [src]="company.logo_url" width="250px" height="200px">
         <div class="company-details">
             <h3>{{company.name}}</h3>
@@ -14,6 +14,9 @@
         </div>
     </div>
     }
-    }
+
 
 </div>
+<app-pagination [pagination]="companies.pagination" (pageChange)="onPageChange($event)"></app-pagination>
+
+}

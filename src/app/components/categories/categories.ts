@@ -6,7 +6,7 @@ import { Observable, map } from 'rxjs';
 import { CategoryInterface, ListCategoriesResponse } from '../../interfaces/categories';
 import { environment } from '../../../environments/environment';
 import { AsyncPipe } from '@angular/common';
-
+import { PaginatedResponseInterface } from '../../interfaces/pagination';
 @Component({
   selector: 'app-categories',
   imports: [AsyncPipe, RouterLink],
@@ -18,7 +18,8 @@ export class Categories implements OnInit {
   auth = inject(Auth);
   displayCategories: boolean = true;
 
-  categories$ !: Observable<CategoryInterface[]>;
+  categories$ !: Observable<PaginatedResponseInterface<CategoryInterface>>;
+
 
   getCategories(): Observable<ListCategoriesResponse> {
     return this.request.get<ListCategoriesResponse>(`${environment.apiUrl}/categories`, this.auth.getAuthHeaders())
@@ -26,13 +27,13 @@ export class Categories implements OnInit {
 
   ngOnInit() {
     this.categories$ = this.getCategories().pipe(
-      map((res: ListCategoriesResponse) => res.data)
+      map((res: ListCategoriesResponse) => { console.log(res); return res.data })
     );
   }
 
   categoryBarToggle() {
     this.displayCategories = !this.displayCategories;
-    
+
   }
 
 

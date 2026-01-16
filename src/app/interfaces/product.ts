@@ -1,5 +1,5 @@
 import { ApiResponse } from "./common";
-
+import { PaginatedResponseInterface } from './pagination';
 export interface CreateProductInterface {
     name: string;
     price: number;
@@ -20,6 +20,6 @@ export interface ProductDetailInterface extends GetProductInterface {
     extra_images: Array<string>
 }
 
-export type ListProductResponse = ApiResponse<GetProductInterface[]>
+export type ListProductResponse = ApiResponse<PaginatedResponseInterface<GetProductInterface>>
 
 export type GetProductResponse = ApiResponse<ProductDetailInterface>

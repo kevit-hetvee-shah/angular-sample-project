@@ -1,14 +1,14 @@
 export interface ApiResponse<T> {
-    message: string,
+    message: string;
     data: T;
-    success: boolean,
+    success: boolean;
     status_code: number
 }
 
 export interface ApiErrorResponse {
-    message: string,
-    details: object | string | any[],
-    success: boolean,
-    status_code: number
+    message: string;
+    details: object | string | any[];
+    success: boolean;
+    status_code: number;
 
 }
